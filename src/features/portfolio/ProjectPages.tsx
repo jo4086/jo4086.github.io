@@ -19,8 +19,8 @@ export function ProjectsPage() {
     technology === '전체' ? projects : projects.filter((item) => item.stack.includes(technology))
 
   return (
-    <main className="mx-auto w-[calc(100%-36px)] max-w-[1160px] pb-28 sm:w-[calc(100%-64px)]">
-      <div className="pt-[74px] max-[680px]:pt-14">
+    <main className="w-full px-[18px] pb-28 sm:px-8" data-page-shell>
+      <div className="pt-10 max-[680px]:pt-9">
         <p className={eyebrow}>SELECTED WORK</p>
         <h1 className="my-4 text-[clamp(36px,4vw,54px)] leading-[1.15] font-extrabold tracking-[-.055em]">
           프로젝트
@@ -99,7 +99,7 @@ export function ProjectDetailPage() {
   const relatedPosts = project.relatedPostSlugs.map(getPost).filter((post) => post !== undefined)
 
   return (
-    <main className="mx-auto w-[calc(100%-36px)] max-w-[1160px] pt-12 pb-24 sm:w-[calc(100%-64px)]">
+    <main className="w-full px-[18px] pt-8 pb-24 sm:px-8" data-page-shell>
       <Link className={backLink} to="/projects">
         <ArrowLeft size={15} aria-hidden="true" /> 프로젝트 목록
       </Link>

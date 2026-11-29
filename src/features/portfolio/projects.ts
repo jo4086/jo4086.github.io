@@ -49,6 +49,27 @@ export const projects: Project[] = [
     relatedPostSlugs: ['codex-workspace-engineering'],
   },
   {
+    slug: 'skill-benchmark',
+    name: 'Skill Benchmark',
+    status: '평가 인프라 구현',
+    summary: 'AI 코딩 Skill의 효과를 동일 과제의 품질과 사용량으로 비교하는 평가 도구',
+    description: '환경과 입력을 고정하고 실행 결과를 외부 평가해 Skill의 효과와 한계를 확인합니다.',
+    image: '/skill-benchmark-preview.svg',
+    screenshots: [],
+    stack: ['JavaScript', 'Node.js', 'Promptfoo', 'Playwright'],
+    features: [
+      '비교 환경 격리와 버전 기록',
+      '독립 실행과 시도별 결과 보존',
+      '기능·정적·AI 품질 평가',
+    ],
+    architecture: '환경 준비, 구현 실행, 외부 평가의 책임을 분리합니다.',
+    challenge: 'Skill 설치나 단일 성공 사례만으로는 실제 품질 개선과 비용을 판단하기 어렵습니다.',
+    solution: '동일 조건의 반복 실행과 다면 평가로 결과·비용·변동성을 함께 기록합니다.',
+    repository:
+      'https://github.com/jo4086/jo4086.github.io/tree/main/docs/portfolio/skill-benchmark',
+    relatedPostSlugs: [],
+  },
+  {
     slug: 'portfolio-blog',
     name: 'Portfolio & Blog',
     status: '진행 중',

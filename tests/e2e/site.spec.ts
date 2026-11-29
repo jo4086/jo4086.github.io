@@ -28,6 +28,7 @@ test('공통 탐색과 프로젝트 상세가 동작한다', async ({ page }) =>
   await expect(page.getByRole('heading', { name: '문제 해결 과정' })).toBeVisible()
   await expect(page.getByRole('heading', { name: '화면 살펴보기' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Home 화면' })).toBeVisible()
+  await page.getByRole('link', { name: 'JO4086 홈' }).click()
   await page
     .getByRole('navigation', { name: '주요 메뉴' })
     .getByRole('link', { name: 'About' })
