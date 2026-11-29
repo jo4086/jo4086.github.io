@@ -193,4 +193,76 @@ export const projectStories: Record<string, ProjectStory> = {
     extraUrl:
       'https://github.com/jo4086/codex-workspace/blob/main/docs/portfolio/engineering-case-studies.md',
   },
+  'skill-benchmark': {
+    slug: 'skill-benchmark',
+    title: 'Skill Benchmark',
+    kicker: 'AI EVALUATION · EXPERIMENT INFRASTRUCTURE',
+    lead: 'AI 코딩 Skill이 결과물의 품질과 사용량에 어떤 차이를 만드는지 동일 조건에서 비교하는 평가 도구입니다.',
+    situation:
+      'Skill을 설치하거나 지침을 많이 제공했다는 사실만으로는 효과를 설명할 수 없습니다. 한 번의 좋은 결과나 에이전트의 자체 보고만으로도 실제 기능 완성도와 비용을 판단하기 어렵습니다.',
+    decision:
+      '모든 비교군에 같은 과제·초기 파일·모델·실행 옵션을 제공하고, 구현 에이전트와 분리된 Evaluator가 기능·접근성·정적 분석·AI 코드 품질을 판정하도록 설계했습니다.',
+    audience: 'AI 코딩 지침의 품질과 비용을 근거로 개선하려는 개발자',
+    ownership:
+      'AI를 적극 활용한 개인 프로젝트입니다. 비교 실험, 환경 격리, Bootstrap·Runner·Evaluator의 책임과 결과 기록 계약을 설계하고 저장 실행을 분석했습니다.',
+    aiWorkflow:
+      'AI와 함께 실행·평가 도구를 구현하고 문서를 정리했습니다. 생성 결과는 다시 외부 검사와 원본 기록으로 확인했고, 자체 시스템에 유리하지 않은 결과와 미평가 상태도 그대로 남겼습니다.',
+    connection:
+      'Codex Workspace의 Skill·지침·Hook이 실제 구현에 도움이 되는지 추측하지 않고 확인하기 위해 시작했습니다. 그래서 Codex Workspace가 지침 시스템을 만들고 관리하는 프로젝트라면, Skill Benchmark는 그 효과와 비용을 측정하는 프로젝트입니다.',
+    connectionSlug: 'codex-workspace',
+    connectionTitle: '평가 대상이 된 Codex Workspace',
+    architectureTitle: '준비·실행·평가의 책임을 나눴습니다',
+    architectureIntro:
+      '설치 상태를 검증하는 단계, 같은 입력으로 구현하는 단계, 저장된 결과만 검사하는 단계를 분리해 한 단계의 변경이 다른 단계의 원본을 덮어쓰지 않게 했습니다.',
+    architecture: [
+      { label: 'Bootstrap', detail: '환경별 설정과 Skill 버전을 설치·검증합니다' },
+      { label: 'Runner', detail: '동일 입력을 독립 작업 폴더에서 실행하고 사용량을 기록합니다' },
+      {
+        label: 'Evaluator',
+        detail: '저장 소스의 기능·정적 분석·AI 코드 품질을 외부에서 판정합니다',
+      },
+    ],
+    architectureNote:
+      '환경별 HOME과 작업 경로를 분리하고 설치 커밋·콘텐츠 해시를 남깁니다. 이 경로 분리는 완전한 보안 격리를 뜻하지 않으며, 구현 토큰과 외부 AI 평가 토큰도 따로 기록합니다.',
+    flowTitle: '같은 입력에서 결과와 근거를 함께 남깁니다',
+    flowIntro:
+      '비교 조건을 먼저 고정하고 각 실행을 독립적으로 수행합니다. 결과는 시도별 원본을 보존한 채 다시 평가할 수 있습니다.',
+    flow: [
+      { label: '환경 고정', detail: '설치 출처·버전·설정 해시를 기록합니다' },
+      { label: '동일 입력', detail: '같은 과제와 초기 파일의 스냅샷을 복사합니다' },
+      { label: '독립 실행', detail: '환경·반복별 새 폴더에서 구현합니다' },
+      { label: '외부 평가', detail: '기능·접근성·정적·AI 품질을 나눠 검사합니다' },
+      { label: '결과 보존', detail: '시도별 근거·보고서·복원 ZIP과 재평가 이력을 남깁니다' },
+    ],
+    flowNote:
+      '실행 성공은 품질 합격과 다릅니다. 평가하지 못한 영역은 0점이나 합격으로 바꾸지 않고 미평가로 남기며, 시각 품질은 현재 자동 점수에 포함하지 않습니다.',
+    facts: [
+      {
+        label: '환경 준비·실행·외부 평가·복원',
+        detail: 'Bootstrap, Runner, Promptfoo 비교와 저장 결과 재평가 구현',
+        state: '확인된 범위',
+      },
+      {
+        label: '지침 축소 실행의 토큰 변화',
+        detail: '총토큰 24.0% 감소와 비캐시 입력·출력 9.1% 증가를 함께 확인',
+        state: '확인된 범위',
+      },
+      {
+        label: '같은 버전의 실행 변동',
+        detail: '두 실행의 생성 구조가 달랐고 총토큰은 107.3% 증가',
+        state: '확인된 범위',
+      },
+      {
+        label: '공개 Skill·반복 재현성',
+        detail: '실제 활용 증거와 반복 분산 검증이 더 필요함',
+        state: '계획',
+      },
+    ],
+    sourceTitle: 'Skill Benchmark 포트폴리오',
+    sourceUrl:
+      'https://github.com/jo4086/jo4086.github.io/blob/main/docs/portfolio/skill-benchmark/README.md',
+    extraTitle: '실행 결과 비교 분석',
+    extraUrl:
+      'https://github.com/jo4086/jo4086.github.io/blob/main/docs/portfolio/skill-benchmark/references/docs/analyses/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC-%EB%B9%84%EA%B5%90-%EB%AC%B8%EC%84%9C.md',
+  },
 }

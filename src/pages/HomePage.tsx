@@ -8,14 +8,17 @@ export function HomePage() {
   const featuredProject = projects[0]
 
   return (
-    <main className="mx-auto w-[calc(100%-36px)] max-w-[1160px] pt-[clamp(84px,13vh,150px)] pb-24 sm:w-[calc(100%-64px)] max-[680px]:pt-20 max-[680px]:pb-16">
+    <main
+      className="w-full px-[18px] pt-[clamp(48px,6.5vh,76px)] pb-24 sm:px-8 max-[680px]:pt-12 max-[680px]:pb-16"
+      data-page-shell
+    >
       <section className="max-w-[830px]" aria-labelledby="home-title">
         <p className="text-[11px] font-extrabold tracking-[.16em] text-accent">
           PORTFOLIO & PERSONAL JOURNAL
         </p>
         <h1
           id="home-title"
-          className="my-6 text-[clamp(46px,6.5vw,84px)] leading-[1.14] font-[820] tracking-[-.075em] max-[680px]:text-[clamp(42px,11vw,60px)]"
+          className="my-6 text-[clamp(46px,5.8vw,76px)] leading-[1.14] font-[820] tracking-[-.075em] max-[680px]:text-[clamp(42px,11vw,60px)]"
         >
           만들고, 탐구하고,
           <br />

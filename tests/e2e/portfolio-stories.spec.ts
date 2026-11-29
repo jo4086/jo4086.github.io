@@ -1,8 +1,25 @@
 import { expect, test } from '@playwright/test'
 
 for (const project of [
-  { slug: 'maple-insight', title: 'Maple Insight' },
-  { slug: 'codex-workspace', title: 'Codex Workspace' },
+  {
+    slug: 'maple-insight',
+    title: 'Maple Insight',
+    sourceTitle: '프로젝트 분석 문서',
+    sourceUrl: 'https://github.com/jo4086/maple-insight/blob/main/docs/portfolio/README.md',
+  },
+  {
+    slug: 'codex-workspace',
+    title: 'Codex Workspace',
+    sourceTitle: '프로젝트 분석 문서',
+    sourceUrl: 'https://github.com/jo4086/codex-workspace/blob/main/docs/portfolio/README.md',
+  },
+  {
+    slug: 'skill-benchmark',
+    title: 'Skill Benchmark',
+    sourceTitle: 'Skill Benchmark 포트폴리오',
+    sourceUrl:
+      'https://github.com/jo4086/jo4086.github.io/blob/main/docs/portfolio/skill-benchmark/README.md',
+  },
 ]) {
   test(`${project.title} 상세 페이지에서 흐름과 목차를 읽는다`, async ({ page }) => {
     const errors: string[] = []
@@ -24,9 +41,9 @@ for (const project of [
         await diagram.evaluate((image) => (image as HTMLImageElement).naturalWidth),
       ).toBeGreaterThan(0)
     }
-    await expect(page.getByRole('link', { name: '프로젝트 분석 문서' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: project.sourceTitle })).toHaveAttribute(
       'href',
-      `https://github.com/jo4086/${project.slug === 'maple-insight' ? 'maple-insight' : 'codex-workspace'}/blob/main/docs/portfolio/README.md`,
+      project.sourceUrl,
     )
 
     if (test.info().project.name === 'mobile-chromium') {
@@ -50,6 +67,19 @@ for (const project of [
     })
   })
 }
+
+test('프로젝트 목록에서 Skill Benchmark를 기술로 필터링하고 연다', async ({ page }) => {
+  await page.goto('/#/projects')
+  await page.getByRole('button', { name: 'Promptfoo' }).click()
+  await expect(page.getByRole('heading', { name: 'Skill Benchmark' })).toBeVisible()
+  await page.screenshot({
+    path: `screenshots/playwright/${test.info().project.name}-skill-benchmark-project-card.png`,
+    fullPage: true,
+  })
+  await page.getByRole('link', { name: 'Skill Benchmark', exact: true }).click()
+  await expect(page).toHaveURL(/#\/projects\/skill-benchmark$/)
+  await expect(page.getByRole('heading', { name: 'Skill Benchmark', exact: true })).toBeVisible()
+})
 
 test('홈에서 포트폴리오 PDF를 내려받을 수 있다', async ({ page }) => {
   await page.goto('/#/')

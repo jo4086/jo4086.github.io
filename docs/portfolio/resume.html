@@ -6,7 +6,7 @@
     <style>
       @page {
         size: A4;
-        margin: 15mm 17mm;
+        margin: 13mm 16mm;
       }
       * {
         box-sizing: border-box;
@@ -15,7 +15,7 @@
         margin: 0;
         color: #182a40;
         font:
-          12px/1.65 'Noto Sans CJK KR',
+          11.5px/1.55 'Noto Sans CJK KR',
           'Noto Sans KR',
           sans-serif;
       }
@@ -23,18 +23,18 @@
         display: flex;
         align-items: end;
         justify-content: space-between;
-        padding-bottom: 13px;
+        padding-bottom: 11px;
         border-bottom: 2px solid #173b5e;
       }
       h1 {
         margin: 0;
-        font-size: 30px;
+        font-size: 29px;
         letter-spacing: -1.6px;
       }
       .sub {
         margin: 2px 0 0;
         color: #63758a;
-        font-size: 11px;
+        font-size: 10.5px;
       }
       .contact {
         text-align: right;
@@ -45,19 +45,19 @@
         text-underline-offset: 2px;
       }
       .edition {
-        margin: 14px 0 0;
+        margin: 11px 0 0;
         color: #8c9aab;
         font-size: 10px;
       }
       section {
-        margin-top: 19px;
+        margin-top: 15px;
       }
       h2 {
-        margin: 0 0 8px;
+        margin: 0 0 7px;
         border-bottom: 1px solid #b9cbd9;
         padding-bottom: 3px;
         color: #173b5e;
-        font-size: 17px;
+        font-size: 16px;
       }
       p {
         margin: 0 0 6px;
@@ -71,27 +71,27 @@
         color: #173b5e;
       }
       article {
-        margin: 13px 0 18px;
+        margin: 10px 0 13px;
         page-break-inside: avoid;
       }
       h3 {
-        margin: 0 0 4px;
-        font-size: 15px;
+        margin: 0 0 3px;
+        font-size: 14.5px;
       }
       .meta {
         color: #63758a;
-        font-size: 10.5px;
+        font-size: 10px;
       }
       .label {
         color: #173b5e;
         font-weight: 700;
       }
       .detail {
-        margin-top: 6px;
+        margin-top: 4px;
         font-weight: 700;
       }
       .small {
-        font-size: 10.5px;
+        font-size: 10px;
         color: #63758a;
       }
     </style>
@@ -108,8 +108,9 @@
     <section>
       <h2>About Me</h2>
       <p>
-        두 개인 프로젝트를 AI와 함께 개발했습니다. Maple Insight에서 데이터와 앱의 경계를 설계하고,
-        긴 개발 과정에서 필요해진 일관된 지침·검사 방식을 Codex Workspace로 발전시켰습니다.
+        세 개인 프로젝트를 AI와 함께 개발했습니다. Maple Insight에서 데이터와 앱의 경계를 설계하고,
+        그 과정의 지침·검사 방식을 Codex Workspace로 발전시킨 뒤 Skill Benchmark로 효과와 한계를
+        측정했습니다.
       </p>
     </section>
     <section>
@@ -117,7 +118,10 @@
       <div class="skills">
         <strong>언어·UI</strong><span>TypeScript, JavaScript, React</span><strong>앱·서버</strong
         ><span>Electron, Node.js, Express</span><strong>데이터·도구</strong
-        ><span>PostgreSQL, Prisma, Redis, pnpm workspace, Turborepo, Git Hooks</span>
+        ><span
+          >PostgreSQL, Prisma, Redis, pnpm workspace, Turborepo, Git Hooks, Playwright,
+          Promptfoo</span
+        >
       </div>
     </section>
     <section>
@@ -158,7 +162,25 @@
           >
         </p>
       </article>
+      <article>
+        <h3><a href="https://jo4086.github.io/#/projects/skill-benchmark">Skill Benchmark</a></h3>
+        <p class="meta">AI 코딩 Skill의 품질·사용량 비교 · Node.js 평가 인프라</p>
+        <p>
+          <span class="label">실험·시스템 설계</span> 같은 과제와 실행 조건을 제공하고,
+          Bootstrap·Runner·Evaluator를 분리해 산출물·시간·토큰·평가 근거를 보존했습니다.
+        </p>
+        <p>
+          <span class="label">확인한 결과</span> 지침 축소 실행은 총토큰이 24.0% 줄었지만 비캐시
+          입력·출력은 9.1% 늘었습니다. 단일 수치로 비용 개선을 단정하지 않고 실행 변동과 미평가
+          범위를 함께 기록했습니다.
+        </p>
+        <p class="detail">
+          <a href="https://jo4086.github.io/#/projects/skill-benchmark"
+            >자세히 보기 · jo4086.github.io/#/projects/skill-benchmark ↗</a
+          >
+        </p>
+      </article>
     </section>
-    <p class="small">두 프로젝트의 구조·흐름·검증 근거는 각 상세 페이지에서 읽을 수 있습니다.</p>
+    <p class="small">세 프로젝트의 구조·흐름·검증 근거는 각 상세 페이지에서 읽을 수 있습니다.</p>
   </body>
 </html>

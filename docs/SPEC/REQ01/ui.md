@@ -1,6 +1,6 @@
 # REQ01 UI SPEC
 
-[요구사항](../../REQUIREMENTS/REQ01.md)의 REQ01-01~07을 구체화한다. [예시 이미지](../../../screenshots/manual/portfolio-blog-ui-flow.png)는 정보 구조와 흐름을 참고하는 자료다.
+[요구사항](../../REQUIREMENTS/REQ01.md)의 REQ01-01~08을 구체화한다. [예시 이미지](../../../screenshots/manual/portfolio-blog-ui-flow.png)는 정보 구조와 흐름을 참고하는 자료다.
 
 ## 화면 구성
 
@@ -15,6 +15,16 @@
 | `*`               | 알 수 없는 경로 안내와 복귀 링크.                                                     |
 
 공통 헤더는 네 경로를 `NavLink`로 제공한다. 각 화면은 하나의 `main` 랜드마크를 사용한다. `layouts/`가 공통 구조를, `pages/`가 경로별 조합을 소유한다. 기능별 UI와 데이터 처리는 각각 `features/portfolio/`, `features/blog/`에 둔다.
+
+## 최상위 레이아웃
+
+- `RootLayout`은 모든 경로를 감싸되 자체 최대 폭을 갖지 않고 화면 전체 폭을 사용한다.
+- Header·Outlet 컨테이너·Footer는 화면 전체 폭의 배경과 구분선을 소유하고, 각각의 내부 콘텐츠만 최대 1440px로 제한한다.
+- `RootLayout`은 주입받은 내비게이션, 지연 로드 경계, `Outlet`, 공통 Footer를 구성한다. 전역 경로와 프로젝트 경로는 각각 `Navigation.Global`, `Navigation.Project`를 주입하며 내비게이션 자체는 부모 내부 폭을 모두 사용한다.
+- `NotFoundLayout`은 공통 내비게이션과 Footer 없이 404를 표시하는 독립 레이아웃이며 Outlet과 같은 1440px 내부 경계를 사용한다.
+- Home, Projects, 일반 Project Detail, Blog List, Blog Detail과 별도 프로젝트 이야기 화면의 최상위 콘텐츠 영역은 같은 반응형 좌우 여백을 사용한다. 모바일은 좌우 18px, `sm` 이상은 좌우 32px을 유지한다.
+- 글 본문, 소개 문단, 기술 설명처럼 읽기 길이를 제한해야 하는 내부 요소의 `max-width`는 유지할 수 있다. 이 값은 페이지 전체 레이아웃 폭으로 사용하지 않는다.
+- 프로젝트 이야기 화면은 `Navigation.Project`와 `Navigation.Toc`를 사용하고, Header 내부 경계와 Main의 1440px 폭을 일치시킨다.
 
 ## 블로그 탐색과 콘텐츠
 

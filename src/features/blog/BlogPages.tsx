@@ -21,12 +21,13 @@ function BlogFrame({ children, detail = false }: { children: ReactNode; detail?:
 
   return (
     <main
-      className={`mx-auto min-h-[720px] w-[calc(100%-36px)] min-[900px]:grid min-[900px]:w-[calc(100%-64px)] ${detail ? 'max-w-[1500px] min-[900px]:grid-cols-[215px_minmax(0,1fr)] min-[900px]:gap-10' : 'max-w-[1380px] min-[900px]:grid-cols-[240px_minmax(0,1fr)] min-[900px]:gap-[58px]'}`}
+      className={`min-h-[720px] w-full px-[18px] sm:px-8 min-[900px]:grid ${detail ? 'min-[900px]:grid-cols-[215px_minmax(0,1fr)] min-[900px]:gap-10' : 'min-[900px]:grid-cols-[240px_minmax(0,1fr)] min-[900px]:gap-[58px]'}`}
+      data-page-shell
     >
       <aside className="hidden border-r border-line py-10 pr-5 min-[900px]:block">
         <BlogSidebar />
       </aside>
-      <div className="min-w-0 pt-12 pb-24 max-[900px]:pt-8">
+      <div className="min-w-0 pt-8 pb-24">
         <button
           className="mb-6 inline-flex items-center gap-2 rounded-md border border-line bg-white px-3 py-2 text-xs font-bold text-accent-deep min-[900px]:hidden"
           type="button"

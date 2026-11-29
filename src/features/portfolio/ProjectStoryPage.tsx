@@ -1,54 +1,16 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 
+import { Navigation } from '../../components/navigation'
+
 import { type ProjectStory, projectStories } from './projectStories'
 import { TechnicalCaseOverview } from './TechnicalCaseOverview'
-
-const sections = [
-  { id: 'overview', label: '한눈에 보기' },
-  { id: 'problem', label: '풀려는 문제' },
-  { id: 'process', label: '만든 방식' },
-  { id: 'architecture', label: '구조 이해하기' },
-  { id: 'flow', label: '작업 흐름' },
-  { id: 'status', label: '현재 결과' },
-  { id: 'sources', label: '더 읽기' },
-]
 
 const sectionClass = 'scroll-mt-8 border-t border-line py-14 outline-none sm:py-20'
 const sectionTitle =
   'mt-3 max-w-[740px] text-[clamp(27px,3vw,38px)] leading-tight font-extrabold tracking-[-.05em]'
 const bodyText = 'max-w-[720px] text-[15px] leading-[1.9] text-muted sm:text-base'
-
-function goToSection(id: string) {
-  const section = document.getElementById(id)
-  section?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-  section?.focus({ preventScroll: true })
-}
-
-function SectionLinks({ onSelect }: { onSelect?: () => void }) {
-  return (
-    <ol className="space-y-1">
-      {sections.map((section, index) => (
-        <li key={section.id}>
-          <button
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13px] font-semibold text-muted hover:bg-soft hover:text-accent-deep"
-            type="button"
-            onClick={() => {
-              goToSection(section.id)
-              onSelect?.()
-            }}
-          >
-            <span className="w-5 text-[10px] font-bold tabular-nums text-accent">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            {section.label}
-          </button>
-        </li>
-      ))}
-    </ol>
-  )
-}
 
 function StateTag({ state }: { state: string }) {
   const className =
@@ -131,7 +93,11 @@ function FlowMap({ story }: { story: ProjectStory }) {
   )
 }
 
-export function ProjectStoryPage({ slug }: { slug: 'maple-insight' | 'codex-workspace' }) {
+export function ProjectStoryPage({
+  slug,
+}: {
+  slug: 'maple-insight' | 'codex-workspace' | 'skill-benchmark'
+}) {
   const story = projectStories[slug]
   const mobileTocRef = useRef<HTMLDetailsElement>(null)
 
@@ -141,7 +107,7 @@ export function ProjectStoryPage({ slug }: { slug: 'maple-insight' | 'codex-work
   }, [story.title])
 
   return (
-    <div className="min-h-screen bg-page">
+    <>
       <button
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-white focus:p-3"
         type="button"
@@ -149,27 +115,17 @@ export function ProjectStoryPage({ slug }: { slug: 'maple-insight' | 'codex-work
       >
         본문으로 건너뛰기
       </button>
-      <div className="mx-auto flex w-[calc(100%-36px)] max-w-[1380px] items-center justify-between gap-4 border-b border-line py-4 sm:w-[calc(100%-64px)]">
-        <Link
-          className="inline-flex items-center gap-2 text-sm font-bold text-accent-deep hover:underline"
-          to="/projects"
-        >
-          <ArrowLeft size={16} aria-hidden="true" /> 프로젝트 목록
-        </Link>
-        <Link className="text-sm font-extrabold tracking-[-.05em]" to="/" aria-label="JO4086 홈">
-          JO4086<span className="text-accent">.</span>
-        </Link>
-      </div>
 
       <main
         id="project-main"
         tabIndex={-1}
-        className="mx-auto w-[calc(100%-36px)] max-w-[1380px] pb-28 outline-none sm:w-[calc(100%-64px)] lg:grid lg:grid-cols-[minmax(0,1fr)_190px] lg:gap-14"
+        className="w-full px-[18px] pb-28 outline-none sm:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_190px] lg:gap-14"
+        data-page-shell
       >
         <article className="min-w-0">
           <section
             id="overview"
-            className="scroll-mt-8 pb-14 pt-16 outline-none sm:pb-20 sm:pt-24"
+            className="scroll-mt-8 pt-8 pb-14 outline-none sm:pt-12 sm:pb-20"
             tabIndex={-1}
           >
             <p className="text-[11px] font-extrabold tracking-[.2em] text-accent">{story.kicker}</p>
@@ -197,7 +153,7 @@ export function ProjectStoryPage({ slug }: { slug: 'maple-insight' | 'codex-work
           >
             <summary className="cursor-pointer text-sm font-bold">이 페이지의 목차</summary>
             <nav className="mt-3 border-t border-line pt-3" aria-label="프로젝트 목차">
-              <SectionLinks onSelect={() => mobileTocRef.current?.removeAttribute('open')} />
+              <Navigation.Toc onSelect={() => mobileTocRef.current?.removeAttribute('open')} />
             </nav>
           </details>
 
@@ -235,7 +191,7 @@ export function ProjectStoryPage({ slug }: { slug: 'maple-insight' | 'codex-work
             </div>
             <div className="mt-5 rounded-2xl border border-[#b9d2e4] bg-[#eaf3f9] p-6 sm:p-8">
               <p className="text-[11px] font-extrabold tracking-[.12em] text-accent">
-                두 프로젝트의 연결
+                프로젝트의 연결
               </p>
               <p className="mt-3 max-w-[800px] text-[15px] leading-[1.9] text-[#304b64]">
                 {story.connection}
@@ -403,10 +359,10 @@ export function ProjectStoryPage({ slug }: { slug: 'maple-insight' | 'codex-work
             <p className="px-3 pb-2 pt-1 text-[11px] font-extrabold tracking-[.12em] text-accent">
               ON THIS PAGE
             </p>
-            <SectionLinks />
+            <Navigation.Toc />
           </nav>
         </aside>
       </main>
-    </div>
+    </>
   )
 }

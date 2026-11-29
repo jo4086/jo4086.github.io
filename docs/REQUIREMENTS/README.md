@@ -6,3 +6,4 @@
 | REQ02 | 포트폴리오 PDF와 두 프로젝트 상세 경험       | [요구사항](./REQ02.md) |
 | REQ03 | Maple Insight 설계 변화 상세 글과 출력용 PDF | [요구사항](./REQ03.md) |
 | REQ04 | Maple Insight 기술 사례 포트폴리오           | [요구사항](./REQ04.md) |
+| REQ05 | Skill Benchmark 포트폴리오 통합              | [요구사항](./REQ05.md) |
