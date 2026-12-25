@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple Insight 시스템 흐름도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--ink:#fff;--soft:#b9cde0;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.5 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(3vw,16px);background:var(--deep);border-bottom:1px solid var(--line);position:relative}
+h1{font-size:17px;margin:0;font-weight:700}
+#current{color:var(--soft);font-size:14px}
+#current b{color:var(--sky);font-weight:700}
+.latest{font-size:12px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);margin-left:6px}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--sky);padding:8px 14px;min-height:40px;cursor:pointer;margin-left:auto}
+button:hover,button[aria-expanded=true]{background:var(--sky);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#list{position:absolute;top:100%;right:max(3vw,16px);width:min(460px,calc(100vw - 32px));max-height:70vh;overflow:auto;margin:0;padding:0;list-style:none;background:var(--deep);border:1px solid var(--line);z-index:5}
+#list[hidden]{display:none}
+#list a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:12px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+#list li:first-child a{border-top:0}
+#list a:hover,#list a[aria-current=true]{background:rgba(143,211,255,.12)}
+#list .v{grid-row:span 2;font-weight:700;color:var(--sky);font-size:18px}
+#list .d{font-size:14px}
+#list .n{color:var(--soft);font-size:13px}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}
+</style>
+</head>
+<body>
+<header>
+<h1>Maple Insight 시스템 흐름도</h1>
+<span id="current"></span>
+<button id="toggle" type="button" aria-expanded="false" aria-controls="list">버전 목록</button>
+<ul id="list" hidden></ul>
+</header>
+<iframe id="view" title="시스템 흐름도"></iframe>
+<script>
+{
+  // 새 버전은 맨 앞에 더한다. 첫 항목이 최신이며 기본으로 열린다.
+  const VERSIONS = [
+    { id: 'v1', label: '버전 1', date: '2026-12-26', note: '첫 정리: 전체 구성도, 게임 데이터 파이프라인, 스킬 걸러 내기, 자동 감지, DB 무결성 · 멱등성' }
+  ]
+  const $ = (id) => document.getElementById(id)
+  const list = $('list'), toggle = $('toggle'), view = $('view'), current = $('current')
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  list.innerHTML = VERSIONS.map((v) => `<li><a href="#${v.id}" data-id="${v.id}"><span class="v">${esc(v.id)}</span><span class="d">${esc(v.label)} · ${esc(v.date)}</span><span class="n">${esc(v.note)}</span></a></li>`).join('')
+  toggle.textContent = `버전 목록 (${VERSIONS.length})`
+  const show = () => {
+    const v = VERSIONS.find((x) => '#' + x.id === location.hash) ?? VERSIONS[0]
+    if (view.getAttribute('src') !== v.id + '.html') view.setAttribute('src', v.id + '.html')
+    current.innerHTML = `<b>${esc(v.label)}</b> · ${esc(v.date)}${v === VERSIONS[0] ? '<span class="latest">최신</span>' : ''}`
+    for (const a of list.querySelectorAll('a')) a.setAttribute('aria-current', String(a.dataset.id === v.id))
+  }
+  const close = () => { list.hidden = true; toggle.setAttribute('aria-expanded', 'false') }
+  toggle.addEventListener('click', () => { list.hidden = !list.hidden; toggle.setAttribute('aria-expanded', String(!list.hidden)) })
+  list.addEventListener('click', close)
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close() })
+  document.addEventListener('click', (e) => { if (!e.target.closest('header')) close() })
+  addEventListener('hashchange', show)
+  show()
+}
+</script>
+</body>
+</html>
